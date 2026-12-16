@@ -293,10 +293,10 @@ document.addEventListener("click", async (event) => {
     return;
   }
 
-  const originalText =
-    button.dataset.originalLabel || button.textContent.trim();
-
-  button.dataset.originalLabel = originalText;
+  const isArabic = document.documentElement.lang === "ar";
+  const originalText = isArabic
+    ? button.dataset.ar || "نسخ"
+    : button.dataset.en || "Copy";
   button.disabled = true;
   button.setAttribute("aria-live", "polite");
 
@@ -304,20 +304,21 @@ document.addEventListener("click", async (event) => {
     const copied = await copyTextToClipboard(value);
 
     if (copied) {
-      button.textContent = "Copied!";
+      button.textContent = isArabic ? "تم النسخ ✓" : "Copied ✓";
+      button.classList.add("copied");
       button.setAttribute(
         "title",
         "Credential ID copied to clipboard"
       );
     } else {
-      button.textContent = "Copy unavailable";
+      button.textContent = isArabic ? "تعذر النسخ" : "Copy unavailable";
       button.setAttribute(
         "title",
         "Copy failed. Please select and copy the credential ID manually."
       );
     }
   } catch (error) {
-    button.textContent = "Copy unavailable";
+    button.textContent = isArabic ? "تعذر النسخ" : "Copy unavailable";
     button.setAttribute(
       "title",
       "Copy failed. Please copy the credential ID manually."
@@ -325,7 +326,11 @@ document.addEventListener("click", async (event) => {
   }
 
   window.setTimeout(() => {
-    button.textContent = originalText;
+    button.textContent =
+      document.documentElement.lang === "ar"
+        ? button.dataset.ar || originalText
+        : button.dataset.en || originalText;
+    button.classList.remove("copied");
     button.disabled = false;
     button.removeAttribute("title");
   }, 2200);
