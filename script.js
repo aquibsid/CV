@@ -344,6 +344,8 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
     event.preventDefault();
 
+    history.replaceState(null, "", targetId);
+
     target.scrollIntoView({
       behavior: window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -354,3 +356,77 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     });
   });
 });
+
+
+/* Scroll-reveal animations (progressive enhancement:
+   content stays visible if JS or IntersectionObserver is unavailable) */
+(function initReveal() {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const revealTargets = document.querySelectorAll(
+    ".hero-content, .profile-card, .section-heading, .stat-card, " +
+      ".experience-card, .logo-tile, .capability-card, .flow-node, " +
+      ".education-card, .credentials, .certification-card, " +
+      ".open-work-card, .contact-item, .about-content"
+  );
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    return; /* Leave everything visible, no animation. */
+  }
+
+  revealTargets.forEach((element, index) => {
+    element.classList.add("reveal");
+    element.style.setProperty(
+      "--reveal-delay",
+      `${Math.min(index % 4, 3) * 70}ms`
+    );
+  });
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+  );
+
+  revealTargets.forEach((element) => revealObserver.observe(element));
+
+  /* Safety net: never leave content hidden. */
+  window.setTimeout(() => {
+    revealTargets.forEach((element) =>
+      element.classList.add("visible")
+    );
+  }, 4000);
+})();
+
+/* Back-to-top button */
+const backToTop = document.getElementById("backToTop");
+
+if (backToTop) {
+  const toggleBackToTop = () => {
+    backToTop.classList.toggle("show", window.scrollY > 600);
+  };
+
+  window.addEventListener("scroll", toggleBackToTop, {
+    passive: true
+  });
+  toggleBackToTop();
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+        ? "auto"
+        : "smooth"
+    });
+  });
+}
