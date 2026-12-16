@@ -3,6 +3,17 @@
 /* Mark JavaScript as available */
 document.documentElement.classList.add("js-ready");
 
+/*
+ * All interactive wiring runs only after the DOM exists.
+ * Root-cause fix: when this script is inlined into <head> for the
+ * standalone preview, the defer attribute is lost and the script used
+ * to run before any buttons were parsed, so language/nav/copy
+ * listeners were attached to an empty NodeList and Arabic (and every
+ * other button) appeared dead in the preview.
+ */
+function initSite() {
+
+
 const navToggle = document.getElementById("navToggle");
 const siteNav = document.getElementById("siteNav");
 const siteHeader = document.getElementById("siteHeader");
@@ -293,10 +304,10 @@ document.addEventListener("click", async (event) => {
     return;
   }
 
-  const originalText =
-    button.dataset.originalLabel || button.textContent.trim();
-
-  button.dataset.originalLabel = originalText;
+  const isArabic = document.documentElement.lang === "ar";
+  const originalText = isArabic
+    ? button.dataset.ar || "نسخ"
+    : button.dataset.en || "Copy";
   button.disabled = true;
   button.setAttribute("aria-live", "polite");
 
@@ -304,20 +315,21 @@ document.addEventListener("click", async (event) => {
     const copied = await copyTextToClipboard(value);
 
     if (copied) {
-      button.textContent = "Copied!";
+      button.textContent = isArabic ? "تم النسخ ✓" : "Copied ✓";
+      button.classList.add("copied");
       button.setAttribute(
         "title",
         "Credential ID copied to clipboard"
       );
     } else {
-      button.textContent = "Copy unavailable";
+      button.textContent = isArabic ? "تعذر النسخ" : "Copy unavailable";
       button.setAttribute(
         "title",
         "Copy failed. Please select and copy the credential ID manually."
       );
     }
   } catch (error) {
-    button.textContent = "Copy unavailable";
+    button.textContent = isArabic ? "تعذر النسخ" : "Copy unavailable";
     button.setAttribute(
       "title",
       "Copy failed. Please copy the credential ID manually."
@@ -325,7 +337,11 @@ document.addEventListener("click", async (event) => {
   }
 
   window.setTimeout(() => {
-    button.textContent = originalText;
+    button.textContent =
+      document.documentElement.lang === "ar"
+        ? button.dataset.ar || originalText
+        : button.dataset.en || originalText;
+    button.classList.remove("copied");
     button.disabled = false;
     button.removeAttribute("title");
   }, 2200);
@@ -344,6 +360,8 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
     event.preventDefault();
 
+    history.replaceState(null, "", targetId);
+
     target.scrollIntoView({
       behavior: window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -354,3 +372,85 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     });
   });
 });
+
+
+/* Scroll-reveal animations (progressive enhancement:
+   content stays visible if JS or IntersectionObserver is unavailable) */
+(function initReveal() {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const revealTargets = document.querySelectorAll(
+    ".hero-content, .profile-card, .section-heading, " +
+      ".experience-card, .logo-tile, .capability-card, " +
+      ".education-card, .credentials, .certification-card, " +
+      ".contact-item, .about-content"
+  );
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    return; /* Leave everything visible, no animation. */
+  }
+
+  revealTargets.forEach((element, index) => {
+    element.classList.add("reveal");
+    element.style.setProperty(
+      "--reveal-delay",
+      `${Math.min(index % 4, 3) * 70}ms`
+    );
+  });
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+  );
+
+  revealTargets.forEach((element) => revealObserver.observe(element));
+
+  /* Safety net: never leave content hidden. */
+  window.setTimeout(() => {
+    revealTargets.forEach((element) =>
+      element.classList.add("visible")
+    );
+  }, 4000);
+})();
+
+/* Back-to-top button */
+const backToTop = document.getElementById("backToTop");
+
+if (backToTop) {
+  const toggleBackToTop = () => {
+    backToTop.classList.toggle("show", window.scrollY > 600);
+  };
+
+  window.addEventListener("scroll", toggleBackToTop, {
+    passive: true
+  });
+  toggleBackToTop();
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+        ? "auto"
+        : "smooth"
+    });
+  });
+}
+
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initSite, { once: true });
+} else {
+  initSite();
+}
