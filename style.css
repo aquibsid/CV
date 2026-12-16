@@ -600,3 +600,21 @@ h1,h2,h3,p,a,span,li{overflow-wrap:break-word}
   .brand{font-size:1.05rem}
   .profile-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 }
+
+/* ===== Light-theme background hardening (forced-dark browsers) ===== */
+html{forced-color-adjust:none}
+body{background:#f8fafc}
+.hero,.about,.experience,.capabilities,.contact{background:#f8fafc}
+.companies,.education{background:#eef4fb}
+.site-header{background:#ffffff}
+.mobile-contact-bar{background:#ffffff}
+.mobile-contact-bar a{color:#1e3a5f}
+.mobile-contact-bar svg{color:#1d4ed8;opacity:1}
+[data-theme="dark"] body{background:#0b1220}
+[data-theme="dark"] .hero,[data-theme="dark"] .about,[data-theme="dark"] .experience,
+[data-theme="dark"] .capabilities,[data-theme="dark"] .contact{background:#0b1220}
+[data-theme="dark"] .companies,[data-theme="dark"] .education{background:#0e1729}
+[data-theme="dark"] .site-header{background:#0b1220}
+[data-theme="dark"] .mobile-contact-bar{background:#0d1526}
+[data-theme="dark"] .mobile-contact-bar a{color:#c9dbf5}
+[data-theme="dark"] .mobile-contact-bar svg{color:#7dd3fc}
