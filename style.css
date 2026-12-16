@@ -153,6 +153,10 @@ p{color:var(--muted)}
 .certification-issuer{display:flex;align-items:center;gap:12px;margin-bottom:16px;min-height:44px}
 .issuer-logo{max-height:42px;max-width:120px;object-fit:contain;background:#ffffff;border-radius:8px;padding:6px 8px}
 .issuer-name{color:var(--muted);font-size:.9rem;font-weight:650}
+.osha-issuer-logo{max-width:132px}
+.iosh-issuer-logo{max-width:64px}
+.nebosh-issuer-logo{max-height:56px;max-width:64px}
+.status-badge{display:inline-block;background:rgba(255,122,26,.16);color:#ffb25e;border:1px solid rgba(255,122,26,.45);border-radius:999px;padding:3px 11px;font-weight:750;font-size:.82rem}
 .issuer-text-logo{font-weight:900;font-size:1.3rem;color:#c75100;background:#ffffff;border-radius:8px;padding:8px 10px}
 .ibsp-text-logo{color:#174a7c;letter-spacing:.06em}
 .certification-provider{margin:.2em 0}
