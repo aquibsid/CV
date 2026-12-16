@@ -412,3 +412,58 @@ html{scrollbar-color:#93b4dd #eef4fb}
 .site-footer{background:#ffffff}
 .mobile-contact-bar a{color:#1e3a5f}
 .mobile-contact-bar a:active{background:rgba(29,78,216,.10)}
+
+/* ===== Animated industry scenes: construction / plant / mining ===== */
+.scene-band{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.scene-card{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(160deg,#ffffff,#f4f8fd);box-shadow:0 10px 26px rgba(15,23,42,.07);
+  transition:transform .2s ease,border-color .2s ease}
+.scene-card:hover{transform:translateY(-3px);border-color:rgba(29,78,216,.55)}
+.scene-card svg{width:100%;height:auto;display:block;border-radius:12px;
+  background:linear-gradient(180deg,#eef6ff 0%,#f8fbff 72%,#ffffff 100%)}
+.scene-card figcaption{padding-top:10px;text-align:center;font-size:.9rem;font-weight:800;color:#1e3a5f}
+/* Construction crane: load lifts and sways from the trolley */
+.crane-sway{transform-origin:154px 18px;animation:crane-sway 5.2s ease-in-out infinite}
+@keyframes crane-sway{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
+.crane-lift{animation:crane-lift 6.4s ease-in-out infinite}
+@keyframes crane-lift{0%,18%,100%{transform:translateY(9px)}52%,72%{transform:translateY(-9px)}}
+/* Plant: smoke puffs rise, expand and fade; beacon blinks; gauge needle sweeps */
+.smoke-puff{opacity:.38;transform-box:fill-box;transform-origin:center;
+  animation:smoke-rise 4.6s ease-out infinite}
+.puff-2{animation-delay:-1.55s}
+.puff-3{animation-delay:-3.1s}
+@keyframes smoke-rise{
+  0%{transform:translate(0,7px) scale(.5);opacity:0}
+  28%{opacity:.72}
+  100%{transform:translate(7px,-32px) scale(1.65);opacity:0}}
+.beacon{animation:beacon-blink 1.8s ease-in-out infinite}
+@keyframes beacon-blink{0%,100%{opacity:.18}50%{opacity:1}}
+.gauge-needle{transform-origin:171px 64px;animation:gauge-sweep 3.8s ease-in-out infinite alternate}
+@keyframes gauge-sweep{from{transform:rotate(-38deg)}to{transform:rotate(42deg)}}
+/* Mining: haul truck drives back and forth, wheels turn, dust trails */
+.mining-truck{animation:truck-drive 7s ease-in-out infinite alternate}
+@keyframes truck-drive{from{transform:translateX(-30px)}to{transform:translateX(34px)}}
+.truck-wheel{transform-box:fill-box;transform-origin:center;
+  animation:wheel-turn 7s ease-in-out infinite alternate}
+@keyframes wheel-turn{from{transform:rotate(0deg)}to{transform:rotate(520deg)}}
+.dust-puff{opacity:.5;transform-box:fill-box;transform-origin:center;
+  animation:dust-drift 2.3s ease-out infinite}
+.dust-2{animation-delay:-.75s}
+.dust-3{animation-delay:-1.5s}
+@keyframes dust-drift{
+  0%{transform:translate(0,0) scale(.6);opacity:0}
+  30%{opacity:.55}
+  100%{transform:translate(-16px,-7px) scale(1.5);opacity:0}}
+.mine-ground{animation:ground-move 1.1s linear infinite}
+@keyframes ground-move{to{stroke-dashoffset:-18}}
+/* Mirror directional scenes in Arabic/RTL */
+[dir="rtl"] .scene-mining svg,[dir="rtl"] .scene-construction svg{transform:scaleX(-1)}
+/* Paused while off-screen (toggled from script.js) */
+.scene-band.scenes-paused *{animation-play-state:paused!important}
+@media (max-width:640px){
+  .scene-band{grid-template-columns:1fr;max-width:430px;margin-inline:auto;margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .crane-sway,.crane-lift,.smoke-puff,.beacon,.gauge-needle,
+  .mining-truck,.truck-wheel,.dust-puff,.mine-ground{animation:none!important}
+}

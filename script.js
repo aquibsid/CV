@@ -454,3 +454,22 @@ if (document.readyState === "loading") {
 } else {
   initSite();
 }
+
+/* Pause industry scene animations while off-screen */
+(function initScenePause() {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initScenePause, { once: true });
+    return;
+  }
+  const band = document.querySelector(".scene-band");
+  if (!band || !("IntersectionObserver" in window)) return;
+  const sceneObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        band.classList.toggle("scenes-paused", !entry.isIntersecting);
+      });
+    },
+    { threshold: 0.05 }
+  );
+  sceneObserver.observe(band);
+})();
