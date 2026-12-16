@@ -177,6 +177,10 @@ function setLanguage(language) {
   } catch (error) {
     /* Language switching still works if storage is unavailable. */
   }
+
+  if (typeof updateThemeButton === "function") {
+    updateThemeButton();
+  }
 }
 
 languageButtons.forEach((button) => {
@@ -203,6 +207,59 @@ try {
 }
 
 setLanguage(savedLanguage);
+
+/* Dark / light theme toggle (default: Light Corporate) */
+const themeToggle = document.getElementById("themeToggle");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+function updateThemeButton() {
+  const themeToggle = document.getElementById("themeToggle");
+  if (!themeToggle) return;
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const isArabic = document.documentElement.lang === "ar";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute(
+    "aria-label",
+    isArabic
+      ? (isDark ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الليلي")
+      : (isDark ? "Switch to light mode" : "Switch to dark mode")
+  );
+  themeToggle.setAttribute("title", isArabic ? "المظهر" : (isDark ? "Light mode" : "Dark mode"));
+}
+
+function setTheme(theme, save) {
+  const isDark = theme === "dark";
+  if (isDark) {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+  if (themeMeta) {
+    themeMeta.setAttribute("content", isDark ? "#0b1220" : "#f8fafc");
+  }
+  if (save) {
+    try {
+      localStorage.setItem("aquib-theme", isDark ? "dark" : "light");
+    } catch (error) {
+      /* Theme still switches for this session. */
+    }
+  }
+  updateThemeButton();
+}
+
+/* Sync button/meta with the theme applied by the early head script */
+setTheme(
+  document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+  false
+);
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    setTheme(isDark ? "light" : "dark", true);
+  });
+}
+
 
 /* Company logo fallback */
 function enableLogoFallback(imageSelector, fallbackSelector) {

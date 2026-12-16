@@ -412,3 +412,126 @@ html{scrollbar-color:#93b4dd #eef4fb}
 .site-footer{background:#ffffff}
 .mobile-contact-bar a{color:#1e3a5f}
 .mobile-contact-bar a:active{background:rgba(29,78,216,.10)}
+
+/* ===== Dark mode (toggle; default Light Corporate) ===== */
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:44px;height:44px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);cursor:pointer;
+  transition:color .18s ease,border-color .18s ease,background .18s ease,transform .15s ease}
+.theme-btn:hover{color:var(--accent);border-color:rgba(29,78,216,.55)}
+.theme-btn:active{transform:scale(.94)}
+.theme-icon{width:20px;height:20px}
+.theme-btn .icon-sun{display:none}
+[data-theme="dark"] .theme-btn .icon-sun{display:block}
+[data-theme="dark"] .theme-btn .icon-moon{display:none}
+body,.site-header,.capability-card,.education-card,.certification-card,.experience-card,
+.profile-card,.contact-item,.credentials,.industry-item,.mobile-contact-bar,.site-footer{
+  transition:background-color .3s ease,border-color .3s ease,color .3s ease}
+@media (prefers-reduced-motion:reduce){body,.site-header{transition:none}}
+
+[data-theme="dark"]{
+  --bg:#0b1220;--bg2:#0e1729;--panel:#121d31;--panel2:#16233c;
+  --line:#27395a;--text:#e9eff8;--muted:#aebdd2;
+  --accent:#6ea8ff;--accent2:#7dd3fc;
+  --shadow:0 18px 44px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+[data-theme="dark"] body{
+  background:
+    radial-gradient(900px 500px at 85% -5%,rgba(59,130,246,.16),transparent 60%),
+    radial-gradient(800px 500px at -10% 20%,rgba(56,189,248,.10),transparent 55%),
+    linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));
+  color:var(--text)}
+[data-theme="dark"] .site-header{background:rgba(11,18,32,.92)}
+[data-theme="dark"] .site-header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.45)}
+[data-theme="dark"] .lang-btn.active{background:#2563eb;color:#ffffff}
+[data-theme="dark"] .theme-btn{color:#fbbf24;border-color:var(--line)}
+[data-theme="dark"] .hero-content>h2{color:#dbe7f7}
+[data-theme="dark"] .availability-line{color:#93c5fd}
+[data-theme="dark"] .btn-primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#ffffff;box-shadow:0 10px 24px rgba(37,99,235,.35)}
+[data-theme="dark"] .btn-secondary,[data-theme="dark"] .btn-outline{background:#16233c;color:var(--text)}
+[data-theme="dark"] .btn-secondary:hover,[data-theme="dark"] .btn-outline:hover{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.6)}
+[data-theme="dark"] .hero-tags span,[data-theme="dark"] .skill-tags span,
+[data-theme="dark"] .training-tags span,[data-theme="dark"] .credential-list span,
+[data-theme="dark"] .profile-chips span{background:#16233c;color:#c9dbf5;border-color:var(--line)}
+[data-theme="dark"] .profile-role{color:#dbe7f7}
+[data-theme="dark"] .monogram{color:#93c5fd;background:radial-gradient(circle at 32% 28%,rgba(59,130,246,.45),#16294d 68%);border-color:rgba(96,165,250,.55)}
+[data-theme="dark"] .profile-metric{background:#16233c}
+[data-theme="dark"] .system-row{border-bottom-color:rgba(96,165,250,.14)}
+[data-theme="dark"] .capability-card,[data-theme="dark"] .education-card,
+[data-theme="dark"] .certification-card,[data-theme="dark"] .experience-card{
+  background:linear-gradient(160deg,#14203a,#101a2e)}
+[data-theme="dark"] .capability-card:hover,[data-theme="dark"] .education-card:hover,
+[data-theme="dark"] .certification-card:hover,[data-theme="dark"] .experience-card:hover{
+  border-color:rgba(96,165,250,.55);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+[data-theme="dark"] .experience-current{background:linear-gradient(160deg,#17305c,#101a2e);border-color:rgba(96,165,250,.65)}
+/* Logo tiles stay white/light so brand logos remain readable */
+[data-theme="dark"] .logo-tile,[data-theme="dark"] .experience-logo-link,
+[data-theme="dark"] .issuer-logo,[data-theme="dark"] .edu-logo-tile,
+[data-theme="dark"] .issuer-text-logo{background:#ffffff;border-color:#c9d6ea;color:#0f172a}
+[data-theme="dark"] .industry-item{background:linear-gradient(160deg,#14203a,#101a2e);color:#c9dbf5}
+[data-theme="dark"] .industry-item:hover{border-color:rgba(96,165,250,.6)}
+[data-theme="dark"] .hazard-stripe{background:repeating-linear-gradient(45deg,#2563eb 0 16px,#16294d 16px 32px);background-size:45px 100%}
+[data-theme="dark"] .pipe-base{stroke:rgba(56,189,248,.4)}
+[data-theme="dark"] .pipe-node{fill:#0e1729}
+[data-theme="dark"] .status-badge{background:rgba(96,165,250,.18);color:#93c5fd;border-color:rgba(96,165,250,.55)}
+[data-theme="dark"] .credential-box{background:#16233c}
+[data-theme="dark"] .credential-id{color:#93c5fd}
+[data-theme="dark"] .copy-credential{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.65);color:#7dd3fc}
+[data-theme="dark"] .copy-credential:hover{background:#2563eb;color:#ffffff}
+[data-theme="dark"] .copy-credential.copied{background:#10b981;border-color:#059669;color:#06281c}
+[data-theme="dark"] .contact-item:hover{border-color:rgba(96,165,250,.6);box-shadow:0 14px 32px rgba(0,0,0,.45)}
+[data-theme="dark"] .site-footer{background:#0d1526}
+[data-theme="dark"] #companies,[data-theme="dark"] #education{
+  background:linear-gradient(180deg,rgba(22,35,60,.55),rgba(22,35,60,.2))}
+[data-theme="dark"] .education-timeline::before{
+  background:linear-gradient(180deg,rgba(96,165,250,.85),rgba(56,189,248,.35) 55%,rgba(96,165,250,.12))}
+[data-theme="dark"] .edu-node{background:radial-gradient(circle at 32% 28%,#1d3a6e,#121d31 72%);
+  border-color:rgba(96,165,250,.65);box-shadow:0 0 0 5px rgba(11,18,32,.95),0 10px 22px rgba(0,0,0,.45)}
+[data-theme="dark"] .edu-institution{color:#dbe7f7}
+[data-theme="dark"] .edu-year{color:#93c5fd;background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.55)}
+[data-theme="dark"] ::selection{background:#1d4ed8;color:#ffffff}
+[data-theme="dark"] html{scrollbar-color:#33507e #0e1729}
+[data-theme="dark"] ::-webkit-scrollbar-track{background:#0e1729}
+[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#33507e;border-color:#0e1729}
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#40659c}
+[data-theme="dark"] a:focus-visible,[data-theme="dark"] button:focus-visible{outline-color:#7dd3fc}
+@media (max-width:900px){
+  [data-theme="dark"] .site-nav{background:#121d31;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  [data-theme="dark"] .mobile-contact-bar{background:rgba(13,21,38,.97)}
+  [data-theme="dark"] .mobile-contact-bar a{color:#c9dbf5}
+  [data-theme="dark"] .mobile-contact-bar a:active{background:rgba(96,165,250,.16)}
+  .site-nav .theme-btn{align-self:flex-start}
+}
+
+/* ===== Uniform compact cards + managed Google badges ===== */
+.certification-grid{grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:13px;align-items:stretch}
+.certification-card{display:flex;flex-direction:column;height:100%;min-height:218px;padding:16px}
+.certification-card h3{margin:6px 0 4px;line-height:1.25}
+.certification-issuer{min-height:42px;margin-bottom:10px}
+.certification-issuer .issuer-logo{height:42px;width:auto;max-height:42px;max-width:112px}
+.certification-meta{margin:8px 0}
+.certification-card .credential-box{margin-top:auto}
+.certification-card .certification-link{margin-top:auto;padding-top:10px}
+.certification-card .credential-box + .certification-link{margin-top:2px}
+.issuer-monogram{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  min-width:52px;height:42px;padding:6px 10px;border-radius:8px;background:#ffffff;
+  border:1px solid #dbe4f0;color:#1d4ed8;font-weight:900;letter-spacing:.04em;font-size:.95rem}
+.issuer-monogram-deloitte{color:#0f172a;font-size:1.35rem}
+.google-card .certification-description{margin:4px 0 10px}
+.google-card .certification-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:auto}
+.google-card .certification-badges a{justify-content:center;min-height:34px;padding:6px 8px;font-size:.78rem;white-space:nowrap}
+.capability-grid{gap:13px}
+.capability-card,.experience-card{padding:18px}
+.experience-list{gap:14px}
+[data-theme="dark"] .issuer-monogram{background:#ffffff;border-color:#c9d6ea;color:#1d4ed8}
+[data-theme="dark"] .issuer-monogram-deloitte{color:#0f172a}
+[data-theme="dark"] .google-card .certification-badges a{border-color:var(--line);color:#93c5fd}
+[data-theme="dark"] .google-card .certification-badges a:hover{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.65)}
+@media (max-width:760px){
+  .certification-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:540px){
+  .certification-grid{grid-template-columns:1fr}
+  .certification-card{min-height:0}
+}
