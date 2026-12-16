@@ -52,7 +52,7 @@ p{color:var(--muted)}
 .hero-content>h2{font-size:clamp(1.25rem,2.6vw,1.7rem);color:#1e293b;font-weight:650}
 .hero-content>p{font-size:1.08rem;max-width:62ch}
 .availability-line{display:flex;gap:10px;align-items:center;margin:24px 0;color:#1e40af;font-weight:650}
-.status-dot{width:10px;height:10px;border-radius:50%;background:#34d399;box-shadow:0 0 0 6px rgba(52,211,153,.15);flex:none;animation:status-pulse 2.4s ease-in-out infinite}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#10b981;box-shadow:0 0 0 6px rgba(16,185,129,.18);flex:none;animation:status-pulse 2.4s ease-in-out infinite}
 @keyframes status-pulse{0%,100%{box-shadow:0 0 0 4px rgba(52,211,153,.18)}50%{box-shadow:0 0 0 8px rgba(52,211,153,.05)}}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:28px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;text-decoration:none;font-weight:750;padding:13px 24px;border-radius:999px;border:1px solid var(--line);transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
@@ -232,7 +232,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-of
 .copy-credential{flex:none;min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid rgba(29,78,216,.6);background:rgba(29,78,216,.12);color:var(--accent2);font-weight:800;font-size:.86rem;cursor:pointer;transition:background .18s ease,color .18s ease,transform .15s ease}
 .copy-credential:hover{background:var(--accent);color:#ffffff}
 .copy-credential:active{transform:scale(.96)}
-.copy-credential.copied{background:#34d399;border-color:#34d399;color:#06281c}
+.copy-credential.copied{background:#10b981;border-color:#059669;color:#06281c}
 .copy-credential:disabled{opacity:.85;cursor:default}
 .credential-hint{margin:9px 0 2px;font-size:.83rem;color:var(--muted)}
 .iosh-logo{color:#462170;text-transform:lowercase}
@@ -312,8 +312,8 @@ h3{font-size:1.08rem}
 }
 
 /* ===== Themed animations: construction / safety / maintenance / mining ===== */
-.hazard-stripe{height:7px;opacity:.38;
-  background:repeating-linear-gradient(45deg,var(--accent) 0 16px,#0f172a 16px 32px);
+.hazard-stripe{height:7px;opacity:.55;
+  background:repeating-linear-gradient(45deg,var(--accent) 0 16px,#dbeafe 16px 32px);
   background-size:45px 100%;animation:hazard-slide 2.8s linear infinite}
 @keyframes hazard-slide{to{background-position:45px 0}}
 .pipeline-flow{margin-top:22px;max-width:560px}
@@ -403,11 +403,11 @@ h3{font-size:1.08rem}
 
 /* ===== Light Corporate finishing touches ===== */
 ::selection{background:#bfdbfe;color:#0f172a}
-html{scrollbar-color:#b6c8e2 #eef4fb}
+html{scrollbar-color:#93b4dd #eef4fb}
 ::-webkit-scrollbar{width:11px}
 ::-webkit-scrollbar-track{background:#eef4fb}
-::-webkit-scrollbar-thumb{background:#b6c8e2;border-radius:8px;border:2px solid #eef4fb}
-::-webkit-scrollbar-thumb:hover{background:#8fb0d9}
+::-webkit-scrollbar-thumb{background:#93b4dd;border-radius:8px;border:2px solid #eef4fb}
+::-webkit-scrollbar-thumb:hover{background:#6f9fd6}
 #companies,#education{background:linear-gradient(180deg,rgba(238,244,251,.65),rgba(238,244,251,.25))}
 .site-footer{background:#ffffff}
 .mobile-contact-bar a{color:#1e3a5f}
