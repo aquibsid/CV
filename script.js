@@ -366,10 +366,10 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   ).matches;
 
   const revealTargets = document.querySelectorAll(
-    ".hero-content, .profile-card, .section-heading, .stat-card, " +
-      ".experience-card, .logo-tile, .capability-card, .flow-node, " +
+    ".hero-content, .profile-card, .section-heading, " +
+      ".experience-card, .logo-tile, .capability-card, " +
       ".education-card, .credentials, .certification-card, " +
-      ".open-work-card, .contact-item, .about-content"
+      ".contact-item, .about-content"
   );
 
   if (reduceMotion || !("IntersectionObserver" in window)) {
