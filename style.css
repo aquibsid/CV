@@ -241,3 +241,112 @@ body{overflow-x:hidden}
   .hero h1{font-size:2.35rem}
   .site-footer{padding-bottom:110px}
 }
+
+
+/* ===== Compact cards (denser, premium) ===== */
+.section{padding:56px 0;scroll-margin-top:76px}
+.hero{padding:48px 0 54px}
+.hero-grid{gap:36px}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+h3{font-size:1.08rem}
+.section-heading{margin-bottom:26px}
+.section-heading p{font-size:.98rem}
+.eyebrow{margin-bottom:8px}
+.btn{min-height:46px;padding:10px 20px}
+.hero-actions{gap:10px;margin:20px 0}
+.availability-line{margin:16px 0}
+.hero-tags span,.skill-tags span,.training-tags span,.credential-list span{padding:4px 10px;font-size:.8rem}
+.profile-card{padding:22px;border-radius:22px}
+.monogram{width:66px;height:66px;font-size:1.15rem}
+.profile-head{gap:14px}
+.profile-name{font-size:1.12rem}
+.profile-status{margin-top:16px;padding:10px 12px;border-radius:12px}
+.profile-metrics{gap:8px;margin-top:10px}
+.profile-metric{padding:10px 8px;border-radius:12px}
+.profile-metric strong{font-size:1.2rem}
+.profile-skills{margin-top:14px}
+.profile-meta{margin-top:12px}
+.system-row{padding:7px 4px}
+.two-column{gap:32px}
+.capability-card,.education-card,.certification-card,.experience-card{padding:18px;border-radius:16px}
+.capability-card p,.education-card p,.certification-card p,.experience-card p{font-size:.94rem}
+.experience-list{gap:14px}
+.experience-points li{margin:4px 0}
+.experience-logo-link{min-height:44px;padding:7px 11px;border-radius:10px}
+.experience-company-logo{max-height:28px;max-width:110px}
+.logo-grid{grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}
+.logo-tile{height:84px;padding:12px 14px;border-radius:13px}
+.logo-tile img{max-height:42px}
+.logo-tile img.action-emblem{max-height:42px}
+.capability-grid,.education-grid{gap:14px}
+.capability-number{font-size:1.2rem;margin-bottom:0}
+.credentials{margin-top:18px;padding:18px;border-radius:16px}
+.certification-grid{grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:13px}
+.certification-card{padding:16px}
+.certification-issuer{margin-bottom:10px;min-height:36px}
+.issuer-logo{max-height:34px;max-width:104px;padding:5px 7px}
+.credential-box{margin:11px 0 4px;padding:10px 12px;border-radius:11px}
+.merged-subheading{margin:28px 0 16px;font-size:1.35rem}
+.contact-grid{gap:32px}
+.contact-links{gap:11px}
+.contact-item{padding:14px 18px;border-radius:13px}
+.site-footer{padding:22px 0 84px}
+@media (max-width:900px){
+  .section{padding:44px 0}
+  .capability-grid{grid-template-columns:1fr}
+  .education-grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .section{padding:38px 0}
+  .hero{padding:34px 0 40px}
+  .logo-grid{grid-template-columns:repeat(3,1fr);gap:9px}
+  .logo-tile{height:68px;padding:9px}
+  .logo-tile img{max-height:34px}
+  .action-label{font-size:.85rem}
+  .profile-card{padding:18px 16px}
+  .certification-grid{grid-template-columns:1fr}
+}
+
+/* ===== Themed animations: construction / safety / maintenance / mining ===== */
+.hazard-stripe{height:7px;opacity:.55;
+  background:repeating-linear-gradient(45deg,var(--accent) 0 16px,#191c21 16px 32px);
+  background-size:45px 100%;animation:hazard-slide 2.8s linear infinite}
+@keyframes hazard-slide{to{background-position:45px 0}}
+.pipeline-flow{margin-top:22px;max-width:560px}
+.pipeline-flow svg{width:100%;height:40px;display:block;overflow:visible}
+.pipe-base{fill:none;stroke:rgba(255,178,94,.28);stroke-width:5;stroke-linecap:round}
+.pipe-flow{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;
+  stroke-dasharray:7 13;animation:pipe-dash 1.15s linear infinite}
+@keyframes pipe-dash{to{stroke-dashoffset:-20}}
+.pipe-node{fill:#1a1d23;stroke:var(--accent2);stroke-width:2}
+.valve-wheel{fill:none;stroke:var(--accent2);stroke-width:2.2;stroke-linecap:round;
+  transform-origin:432px 22px;animation:valve-turn 9s linear infinite}
+@keyframes valve-turn{to{transform:rotate(360deg)}}
+.industry-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.industry-item{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  padding:13px 6px 11px;border:1px solid var(--line);border-radius:13px;
+  background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  font-size:.82rem;font-weight:700;color:#f6e8dd;
+  transition:transform .2s ease,border-color .2s ease}
+.industry-item:hover{transform:translateY(-3px);border-color:rgba(255,122,26,.55)}
+.theme-icon{width:34px;height:34px;color:var(--accent);flex:none}
+.capability-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.capability-top .theme-icon{width:38px;height:38px}
+.icon-gear{animation:gear-turn 14s linear infinite;transform-origin:center}
+@keyframes gear-turn{to{transform:rotate(360deg)}}
+.capability-card:hover .icon-gear,.industry-item:hover .icon-gear{animation-duration:3.5s}
+.icon-helmet{animation:helmet-pulse 2.6s ease-in-out infinite;transform-origin:center}
+@keyframes helmet-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.icon-crane .crane-hook{transform-origin:36px 8px;animation:hook-sway 3.4s ease-in-out infinite}
+@keyframes hook-sway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+.icon-pickaxe{transform-origin:70% 30%;animation:pick-swing 3s ease-in-out infinite}
+@keyframes pick-swing{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-7deg)}}
+[dir="rtl"] .pipeline-flow svg{transform:scaleX(-1)}
+@media (max-width:520px){
+  .industry-strip{grid-template-columns:repeat(2,1fr)}
+  .theme-icon{width:30px;height:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hazard-stripe,.pipe-flow,.valve-wheel,.icon-gear,.icon-helmet,
+  .icon-crane .crane-hook,.icon-pickaxe{animation:none!important}
+}

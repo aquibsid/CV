@@ -3,6 +3,17 @@
 /* Mark JavaScript as available */
 document.documentElement.classList.add("js-ready");
 
+/*
+ * All interactive wiring runs only after the DOM exists.
+ * Root-cause fix: when this script is inlined into <head> for the
+ * standalone preview, the defer attribute is lost and the script used
+ * to run before any buttons were parsed, so language/nav/copy
+ * listeners were attached to an empty NodeList and Arabic (and every
+ * other button) appeared dead in the preview.
+ */
+function initSite() {
+
+
 const navToggle = document.getElementById("navToggle");
 const siteNav = document.getElementById("siteNav");
 const siteHeader = document.getElementById("siteHeader");
@@ -434,4 +445,12 @@ if (backToTop) {
         : "smooth"
     });
   });
+}
+
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initSite, { once: true });
+} else {
+  initSite();
 }
