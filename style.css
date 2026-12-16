@@ -626,3 +626,18 @@ body{background:#f8fafc}
 [data-theme="dark"] .profile-card{background:#121d31}
 .profile-status{background:#ecfdf5}
 [data-theme="dark"] .profile-status{background:#0d2b22}
+
+/* Profile card: remove gradient overlay that forced-dark browsers render black */
+.profile-card::before{display:none}
+.profile-card{background-color:#ffffff;background-image:none;color:#0f172a}
+.profile-name{color:#0f172a}
+.profile-role{color:#1e293b}
+.profile-location{color:#0369a1}
+.system-row{color:#0f172a}
+.system-row span{color:#475569}
+[data-theme="dark"] .profile-card{background-color:#121d31;color:#e9eff8}
+[data-theme="dark"] .profile-name{color:#e9eff8}
+[data-theme="dark"] .profile-role{color:#dbe7f7}
+[data-theme="dark"] .profile-location{color:#7dd3fc}
+[data-theme="dark"] .system-row{color:#e9eff8}
+[data-theme="dark"] .system-row span{color:#aebdd2}
