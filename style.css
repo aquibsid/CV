@@ -119,6 +119,8 @@ p{color:var(--muted)}
   text-decoration:none;font-weight:850;text-align:center}
 .logo-tile img{max-height:46px;max-width:150px;object-fit:contain}
 .company-wordmark{font-size:1.35rem;letter-spacing:.06em}
+.logo-tile img.action-emblem{max-height:52px}
+.action-label{color:#2e4a9e;letter-spacing:.08em}
 /* Capabilities / systems */
 .capability-grid,.education-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .capability-number{color:var(--accent);font-weight:900;font-size:1.5rem;margin-bottom:16px}
