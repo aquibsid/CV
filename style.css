@@ -107,20 +107,25 @@ p{color:var(--muted)}
 .experience-date{color:var(--accent2);font-weight:800;letter-spacing:.08em;font-size:.85rem}
 .project-label{color:var(--muted)}
 .experience-logos{display:flex;gap:12px;align-items:center}
-.experience-logo-link{background:rgba(255,255,255,.94);border-radius:12px;padding:10px 14px;
+.experience-logo-link{background:#ffffff;border:1px solid rgba(255,255,255,.85);border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.22);
   display:flex;align-items:center;min-height:52px;text-decoration:none;color:#0b1728;font-weight:800}
 .experience-company-logo{max-height:34px;max-width:130px;object-fit:contain}
 .experience-points{color:var(--muted);padding-inline-start:20px}
 .experience-points li{margin:7px 0}
 /* Companies */
 .logo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
-.logo-tile{min-height:104px;display:flex;align-items:center;justify-content:center;gap:10px;
-  background:rgba(255,255,255,.94);color:#0b1728;border-radius:16px;padding:20px;
-  text-decoration:none;font-weight:850;text-align:center}
-.logo-tile img{max-height:46px;max-width:150px;object-fit:contain}
-.company-wordmark{font-size:1.35rem;letter-spacing:.06em}
-.logo-tile img.action-emblem{max-height:52px}
-.action-label{color:#2e4a9e;letter-spacing:.08em}
+.logo-tile{height:112px;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:#ffffff;color:#0b1728;border:1px solid rgba(255,255,255,.85);border-radius:16px;padding:18px 20px;
+  box-shadow:0 8px 24px rgba(0,0,0,.20);text-decoration:none;font-weight:850;text-align:center;
+  transition:transform .18s ease,box-shadow .18s ease}
+.logo-tile:hover,.logo-tile:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.26)}
+.logo-tile img{max-height:56px;max-width:88%;width:auto;height:auto;object-fit:contain}
+.company-wordmark{font-size:1.5rem;font-weight:900;letter-spacing:.04em}
+.iosh-wordmark{color:#462170;text-transform:lowercase}
+.osha-wordmark{color:#111111}
+.nebosh-wordmark{color:#002b7f;text-transform:lowercase}
+.logo-tile img.action-emblem{max-height:56px}
+.action-label{color:#2e4a9e;letter-spacing:.08em;font-size:1.15rem}
 /* Capabilities / systems */
 .capability-grid,.education-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .capability-number{color:var(--accent);font-weight:900;font-size:1.5rem;margin-bottom:16px}
@@ -138,9 +143,10 @@ p{color:var(--muted)}
 .certification-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .certification-card{padding:22px}
 .certification-issuer{display:flex;align-items:center;gap:12px;margin-bottom:16px;min-height:44px}
-.issuer-logo{max-height:42px;max-width:110px;object-fit:contain;background:rgba(255,255,255,.94);border-radius:8px;padding:5px}
+.issuer-logo{max-height:42px;max-width:120px;object-fit:contain;background:#ffffff;border-radius:8px;padding:6px 8px}
 .issuer-name{color:var(--muted);font-size:.9rem;font-weight:650}
-.issuer-text-logo{font-weight:900;font-size:1.3rem;color:var(--accent)}
+.issuer-text-logo{font-weight:900;font-size:1.3rem;color:var(--accent);background:#ffffff;border-radius:8px;padding:8px 10px}
+.ibsp-text-logo{color:#174a7c;letter-spacing:.06em}
 .certification-provider{margin:.2em 0}
 .certification-meta{color:var(--muted);font-size:.92rem;margin:10px 0}
 .certification-link{color:var(--accent);font-weight:750;text-decoration:none}
