@@ -503,3 +503,35 @@ body,.site-header,.capability-card,.education-card,.certification-card,.experien
   [data-theme="dark"] .mobile-contact-bar a:active{background:rgba(96,165,250,.16)}
   .site-nav .theme-btn{align-self:flex-start}
 }
+
+/* ===== Uniform compact cards + managed Google badges ===== */
+.certification-grid{grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:13px;align-items:stretch}
+.certification-card{display:flex;flex-direction:column;height:100%;min-height:218px;padding:16px}
+.certification-card h3{margin:6px 0 4px;line-height:1.25}
+.certification-issuer{min-height:42px;margin-bottom:10px}
+.certification-issuer .issuer-logo{height:42px;width:auto;max-height:42px;max-width:112px}
+.certification-meta{margin:8px 0}
+.certification-card .credential-box{margin-top:auto}
+.certification-card .certification-link{margin-top:auto;padding-top:10px}
+.certification-card .credential-box + .certification-link{margin-top:2px}
+.issuer-monogram{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  min-width:52px;height:42px;padding:6px 10px;border-radius:8px;background:#ffffff;
+  border:1px solid #dbe4f0;color:#1d4ed8;font-weight:900;letter-spacing:.04em;font-size:.95rem}
+.issuer-monogram-deloitte{color:#0f172a;font-size:1.35rem}
+.google-card .certification-description{margin:4px 0 10px}
+.google-card .certification-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:auto}
+.google-card .certification-badges a{justify-content:center;min-height:34px;padding:6px 8px;font-size:.78rem;white-space:nowrap}
+.capability-grid{gap:13px}
+.capability-card,.experience-card{padding:18px}
+.experience-list{gap:14px}
+[data-theme="dark"] .issuer-monogram{background:#ffffff;border-color:#c9d6ea;color:#1d4ed8}
+[data-theme="dark"] .issuer-monogram-deloitte{color:#0f172a}
+[data-theme="dark"] .google-card .certification-badges a{border-color:var(--line);color:#93c5fd}
+[data-theme="dark"] .google-card .certification-badges a:hover{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.65)}
+@media (max-width:760px){
+  .certification-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:540px){
+  .certification-grid{grid-template-columns:1fr}
+  .certification-card{min-height:0}
+}
