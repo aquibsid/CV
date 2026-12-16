@@ -354,3 +354,49 @@ h3{font-size:1.08rem}
   .hazard-stripe,.pipe-flow,.valve-wheel,.icon-gear,.icon-helmet,
   .icon-crane .crane-hook,.icon-pickaxe{animation:none!important}
 }
+
+/* ===== Education timeline ===== */
+.education-subheading{margin-top:6px}
+.education-timeline{position:relative;display:grid;gap:14px;max-width:920px}
+.education-timeline::before{content:"";position:absolute;top:14px;bottom:14px;inset-inline-start:27px;width:2px;
+  background:linear-gradient(180deg,rgba(255,122,26,.75),rgba(255,178,94,.25) 55%,rgba(255,122,26,.08));border-radius:2px}
+.edu-item{position:relative;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:16px 18px 16px 12px}
+[dir="rtl"] .edu-item{padding:16px 12px 16px 18px}
+.edu-rail{display:flex;justify-content:center;padding-top:2px;position:relative;z-index:1}
+.edu-node{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%,rgba(255,122,26,.30),#1a1d23 70%);
+  border:1px solid rgba(255,122,26,.55);box-shadow:0 0 0 5px rgba(20,22,26,.9),0 10px 22px rgba(0,0,0,.35)}
+.edu-node .theme-icon{width:25px;height:25px}
+.icon-gradcap{animation:helmet-pulse 3.2s ease-in-out infinite;transform-origin:center}
+.edu-body{min-width:0}
+.edu-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+.edu-logos{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.edu-logo-tile{display:inline-flex;align-items:center;justify-content:center;background:#ffffff;
+  border:1px solid rgba(255,255,255,.85);border-radius:10px;padding:5px 8px;height:46px;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.edu-logo-tile img{max-height:36px;max-width:64px;width:auto;height:auto;object-fit:contain}
+.edu-logo-wide img{max-width:150px}
+.edu-year{flex:none;color:var(--accent);font-weight:850;letter-spacing:.06em;font-size:.92rem;
+  border:1px solid rgba(255,122,26,.45);background:rgba(255,122,26,.10);border-radius:999px;padding:5px 13px}
+.edu-item h3{margin:4px 0 5px}
+.edu-institution{margin:0;color:#e8ebf0;font-weight:620}
+.edu-institution a{color:var(--accent2);text-decoration:none;font-weight:750}
+.edu-institution a:hover{text-decoration:underline;text-underline-offset:3px}
+.edu-item .education-meta{margin:9px 0 4px;align-items:center}
+.edu-item .education-meta strong{color:var(--accent2)}
+.education-description{margin:6px 0 0}
+.edu-chips{margin-top:11px}
+@media (max-width:520px){
+  .education-timeline::before{inset-inline-start:21px}
+  .edu-item{grid-template-columns:44px 1fr;gap:11px;padding:14px 13px 14px 8px}
+  [dir="rtl"] .edu-item{padding:14px 8px 14px 13px}
+  .edu-node{width:36px;height:36px}
+  .edu-node .theme-icon{width:21px;height:21px}
+  .edu-head{flex-wrap:wrap}
+  .edu-logo-tile{height:40px;padding:4px 6px}
+  .edu-logo-tile img{max-height:31px;max-width:52px}
+  .edu-logo-wide img{max-width:118px}
+  .edu-year{font-size:.82rem;padding:4px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .icon-gradcap{animation:none!important}
+}
