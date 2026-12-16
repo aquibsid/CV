@@ -618,3 +618,11 @@ body{background:#f8fafc}
 [data-theme="dark"] .mobile-contact-bar{background:#0d1526}
 [data-theme="dark"] .mobile-contact-bar a{color:#c9dbf5}
 [data-theme="dark"] .mobile-contact-bar svg{color:#7dd3fc}
+
+/* Certificate issuer logos: SafeZone + Saudi Heart Association */
+.safezone-issuer-logo,.sha-issuer-logo{height:46px;width:auto;max-height:46px;max-width:64px;object-fit:contain;padding:4px 6px}
+/* Profile card solid background (forced-dark browsers) */
+.profile-card{background:#ffffff}
+[data-theme="dark"] .profile-card{background:#121d31}
+.profile-status{background:#ecfdf5}
+[data-theme="dark"] .profile-status{background:#0d2b22}
