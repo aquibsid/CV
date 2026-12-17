@@ -125,6 +125,9 @@ p{color:var(--muted)}
 .experience-company-logo{max-height:34px;max-width:130px;object-fit:contain}
 .experience-points{color:var(--muted);padding-inline-start:20px}
 .experience-points li{margin:7px 0}
+.experience-figure{margin:18px 0 6px}
+.experience-figure img{display:block;width:100%;height:clamp(150px,26vw,230px);object-fit:cover;object-position:center 42%;border:1px solid var(--line);border-radius:14px}
+.experience-figure figcaption{margin-top:8px;font-size:.82rem;color:var(--muted);font-style:italic}
 /* Companies */
 .logo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
 .logo-tile{height:112px;display:flex;align-items:center;justify-content:center;gap:10px;
