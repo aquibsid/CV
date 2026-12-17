@@ -645,36 +645,71 @@ body{background:#f8fafc}
 [data-theme="dark"] .system-row{color:#e9eff8}
 [data-theme="dark"] .system-row span{color:#aebdd2}
 
-/* ===== Ma'aden card: SHARP illustration header + lightly frosted text panel overlapping its lower edge.
-   Blur exists ONLY behind the text panel (backdrop-filter); the illustration itself is never blurred. ===== */
-.experience-card--media{position:relative;overflow:hidden;padding:0 0 clamp(20px,3vw,32px);background:#e8eff8;isolation:isolate}
+/* ===== Ma'aden card: illustration = FULL card background, sharp and clearly visible.
+   NO big covering panel. Blur exists ONLY behind each compact text block (frosted chips),
+   so the pit / plant / trucks show above, below, beside and between the text. ===== */
+.experience-card--media{position:relative;overflow:hidden;isolation:isolate;
+  padding:clamp(84px,10vw,120px) clamp(18px,4vw,44px) clamp(56px,7vw,84px);
+  background:#dfe9f4}
 .experience-card--media:hover{transform:none}
-.experience-figure--bg{position:relative;height:clamp(330px,42vw,440px);margin:0;z-index:0}
-.experience-figure--bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;border:0;border-radius:0;filter:none}
-.experience-glass{position:relative;z-index:2;
-  /* pulled UP over the illustration's lower edge: overlaps ~32%, so most of the image stays sharp and visible */
-  margin:calc(-1 * clamp(115px,13vw,145px)) clamp(18px,4.5vw,48px) 0;
-  padding:clamp(18px,3vw,28px);border-radius:18px;color:#0a1a30;
-  --muted:#1c3350;--accent2:#075985;
-  background:rgba(255,255,255,.55);
-  -webkit-backdrop-filter:blur(12px) saturate(1.15);
-  backdrop-filter:blur(12px) saturate(1.15);
-  border:1px solid rgba(255,255,255,.65);
-  box-shadow:0 22px 50px rgba(8,20,40,.30);
-  text-shadow:0 1px 2px rgba(255,255,255,.5)}
-.experience-glass .experience-caption{margin:14px 0 0;font-size:.82rem;color:var(--muted);font-style:italic}
+.experience-figure--bg{position:absolute;inset:0;height:100%;margin:0;z-index:0}
+.experience-figure--bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;border:0;border-radius:0;filter:none}
+/* container is transparent: no panel, no blur of its own */
+.experience-glass{position:relative;z-index:2;margin:0;padding:0;background:none;border:0;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+  color:#0a1a30;--muted:#16324f;--accent2:#075985;
+  text-shadow:0 1px 2px rgba(255,255,255,.45)}
+.experience-glass .experience-top{width:100%;gap:14px}
+/* each text block = its own compact frosted chip, width fits the text */
+.experience-glass .experience-details,
+.experience-glass>p,
+.experience-glass .experience-points li,
+.experience-glass .experience-caption{
+  width:fit-content;max-width:min(680px,100%);
+  background:rgba(255,255,255,.60);
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);
+  backdrop-filter:blur(10px) saturate(1.2);
+  border:1px solid rgba(255,255,255,.70);
+  border-radius:14px;
+  box-shadow:0 10px 26px rgba(8,20,40,.22);
+  padding:10px 16px}
+.experience-glass .experience-details{padding:14px 18px}
+.experience-glass .experience-details h3{margin:4px 0 2px}
+.experience-glass .experience-details h4{margin:2px 0 4px}
+.experience-glass>p{margin:0}
+.experience-glass .experience-points{margin:0;padding:0;list-style:none;
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:var(--muted)}
+.experience-glass .experience-points li{margin:0;padding:7px 14px;padding-inline-start:30px;position:relative}
+.experience-glass .experience-points li::before{content:"\2022";position:absolute;inset-inline-start:14px;font-weight:800;color:var(--accent2)}
+.experience-glass .experience-caption{margin:0;font-size:.82rem;color:var(--muted);font-style:italic;padding:7px 14px}
+.experience-glass .experience-logos{gap:10px}
 [data-theme="dark"] .experience-card--media{background:#0a1424}
 [data-theme="dark"] .experience-glass{color:#f2f7ff;--muted:#d7e5f7;--accent2:#7dd3fc;
-  background:rgba(9,17,33,.58);
-  border-color:rgba(148,184,255,.42);
-  box-shadow:0 22px 50px rgba(0,0,0,.55);
-  text-shadow:0 1px 3px rgba(0,0,0,.65)}
+  text-shadow:0 1px 3px rgba(0,0,0,.6)}
+[data-theme="dark"] .experience-glass .experience-details,
+[data-theme="dark"] .experience-glass>p,
+[data-theme="dark"] .experience-glass .experience-points li,
+[data-theme="dark"] .experience-glass .experience-caption{
+  background:rgba(9,17,33,.62);
+  border-color:rgba(148,184,255,.45);
+  box-shadow:0 10px 26px rgba(0,0,0,.45)}
 @media (max-width:640px){
-  .experience-figure--bg{height:300px}
-  .experience-figure--bg img{object-position:center}
-  .experience-glass{margin:-96px 14px 0;padding:16px}
+  .experience-card--media{padding:72px 14px 52px}
+  .experience-glass{gap:10px}
+  .experience-glass .experience-details,
+  .experience-glass>p,
+  .experience-glass .experience-points li,
+  .experience-glass .experience-caption{max-width:100%}
+  .experience-figure--bg img{object-position:center 42%}
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .experience-glass{background:rgba(255,255,255,.94)}
-  [data-theme="dark"] .experience-glass{background:rgba(9,17,33,.94)}
+  .experience-glass .experience-details,
+  .experience-glass>p,
+  .experience-glass .experience-points li,
+  .experience-glass .experience-caption{background:rgba(255,255,255,.94)}
+  [data-theme="dark"] .experience-glass .experience-details,
+  [data-theme="dark"] .experience-glass>p,
+  [data-theme="dark"] .experience-glass .experience-points li,
+  [data-theme="dark"] .experience-glass .experience-caption{background:rgba(9,17,33,.94)}
 }
